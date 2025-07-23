@@ -24,10 +24,10 @@ LOGIN_URL= 'user-login'
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ma%l=z*88nj+w+xo98==hq$^*rgzt^%tqp2$o!lfg!jp86w68r'
+SECRET_KEY = "use your own django secret-key here"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = []
 

@@ -1,6 +1,6 @@
 # Inventory-Management
 
-1) Here is the Live link of the video:  
+1) Here is the Live link of the project:  https://1inventory.pythonanywhere.com/
 
 2) Here is the demo output video of the project: https://www.youtube.com/watch?v=hsQCieyujkE
 

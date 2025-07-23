@@ -13,6 +13,7 @@ staticfiles/
 
 ../venv/
 
-.vscode/
 
 ../info.txt
+config.bat
+node_modules
