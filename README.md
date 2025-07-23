@@ -1,5 +1,5 @@
-# Ecommerce-with-django
-R
+# Inventory-Management
+
 1) Here is the Live link of the video:  
 
 2) Here is the demo output video of the project: https://www.youtube.com/watch?v=hsQCieyujkE
@@ -18,16 +18,16 @@ This project is a web-based dashboard application built with Django, designed to
 
 
 ## Features
-User authentication and login
-Product management (add, view, edit, delete)
-Order creation and tracking
-Customer management (view customer details)
-Dashboard with product and order statistics
-Pie chart for product quantities
-Bar chart for order quantities
-Responsive design with Bootstrap
-Real-time data display
-Staff and superuser access control
+-User authentication and login
+-Product management (add, view, edit, delete)
+-Order creation and tracking
+-Customer management (view customer details)
+-Dashboard with product and order statistics
+-Pie chart for product quantities
+-Bar chart for order quantities
+-Responsive design with Bootstrap
+-Real-time data display
+-Staff and superuser access control
 
 ## Tech Stack
 - **Backend**: python, Django
