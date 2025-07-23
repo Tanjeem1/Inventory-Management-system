@@ -1,0 +1,114 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated and user.is_staff and user.is_superuser %}
+{% include 'partials/topside.html' %}
+<div class="row">
+    <div class="col-md-6 my-4">
+        <div class="bg-white">
+            <div class="card-body">
+                <canvas id="myChart1" width="400" height="300"></canvas>
+                {{ product_labels|json_script:"product-labels-data" }}
+                {{ product_quantities|json_script:"product-quantities-data" }}
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        var productLabelsElement = document.getElementById('product-labels-data');
+                        var productQuantitiesElement = document.getElementById('product-quantities-data');
+                        if (productLabelsElement && productQuantitiesElement) {
+                            var productLabels = JSON.parse(productLabelsElement.textContent);
+                            var productQuantities = JSON.parse(productQuantitiesElement.textContent);
+                            if (productLabels.length > 0 && productQuantities.length > 0 && productLabels.length === productQuantities.length) {
+                                new Chart(document.getElementById('myChart1'), {
+                                    type: 'pie',
+                                    data: {
+                                        labels: productLabels,
+                                        datasets: [{
+                                            label: 'Number of Products',
+                                            data: productQuantities,
+                                            backgroundColor: [
+                                                'rgba(255, 99, 132, 0.9)',
+                                                'rgba(54, 162, 235, 0.9)',
+                                                'rgba(255, 206, 86, 0.9)',
+                                                'rgba(75, 192, 192, 0.9)',
+                                                'rgba(153, 102, 255, 0.9)',
+                                                'rgba(255, 159, 64, 0.9)'
+                                            ],
+                                            borderColor: [
+                                                'rgb(255, 99, 132)',
+                                                'rgb(54, 162, 235)',
+                                                'rgb(255, 206, 86)',
+                                                'rgb(75, 192, 192)',
+                                                'rgb(153, 102, 255)',
+                                                'rgb(255, 159, 64)'
+                                            ],
+                                            borderWidth: 2
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        plugins: {
+                                            legend: { position: 'top' },
+                                            title: { display: true, text: 'Product Quantities' }
+                                        }
+                                    }
+                                });
+                            } else {
+                                document.getElementById('myChart1').innerHTML = '<p>No data or mismatch in data length for pie chart.</p>';
+                            }
+                        }
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 my-4">
+        <div class="bg-white">
+            <div class="card-body">
+                <canvas id="myChart" width="400" height="300"></canvas>
+                {{ order_labels|json_script:"order-labels-data" }}
+                {{ order_quantities|json_script:"order-quantities-data" }}
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        var orderLabelsElement = document.getElementById('order-labels-data');
+                        var orderQuantitiesElement = document.getElementById('order-quantities-data');
+                        if (orderLabelsElement && orderQuantitiesElement) {
+                            var orderLabels = JSON.parse(orderLabelsElement.textContent);
+                            var orderQuantities = JSON.parse(orderQuantitiesElement.textContent);
+                            if (orderLabels.length > 0 && orderQuantities.length > 0 && orderLabels.length === orderQuantities.length) {
+                                new Chart(document.getElementById('myChart'), {
+                                    type: 'bar',
+                                    data: {
+                                        labels: orderLabels,
+                                        datasets: [{
+                                            label: 'Order Quantities',
+                                            data: orderQuantities,
+                                            backgroundColor: 'rgba(54, 162, 235, 0.9)',
+                                            borderColor: 'rgb(54, 162, 235)',
+                                            borderWidth: 2
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        scales: { y: { beginAtZero: true } },
+                                        plugins: {
+                                            legend: { position: 'top' },
+                                            title: { display: true, text: 'Order Quantities' }
+                                        }
+                                    }
+                                });
+                            } else {
+                                document.getElementById('myChart').innerHTML = '<p>No data or mismatch in data length for bar chart.</p>';
+                            }
+                        }
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+{% include 'dashboard/customer_index.html' %}
+{% endif %}
+{% endblock %}

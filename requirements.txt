@@ -1,0 +1,4 @@
+django
+django-crispy-forms==2.4
+pillow==11.3.0
+crispy-bootstrap4==2025.6
